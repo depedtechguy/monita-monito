@@ -28,8 +28,8 @@ export default async function handler(request) {
       if (!Array.isArray(body.participants)) return json(400, { error: "Participant list is missing." });
 
       const input = body.participants.filter(p => String(p.name || "").trim());
-      if (input.length !== 28) {
-        return json(400, { error: `Please provide exactly 28 participants. You currently have ${input.length}.` });
+      if (input.length < 2) {
+        return json(400, { error: `Please provide at least 2 participants. You currently have ${input.length}.` });
       }
       const names = input.map(p => String(p.name).trim().toLowerCase());
       if (new Set(names).size !== names.length) return json(400, { error: "Each participant must have a unique name." });
@@ -73,7 +73,7 @@ export default async function handler(request) {
 
     if (body.action === "generate") {
       if (state.drawLocked) return json(409, { error: "A draw has already been generated. Reset it first if a new draw is required." });
-      if (state.participants.length !== 28) return json(400, { error: "Save exactly 28 participants before generating the draw." });
+      if (state.participants.length < 2) return json(400, { error: "Save at least 2 participants before generating the draw." });
 
       state.assignments = generateDerangement(state.participants);
       state.drawLocked = true;
