@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12365b">
+  <title>Monita-Monito Wheel</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">🎁</div>
+    <div>
+      <div class="brand-title">MONITA-MONITO</div>
+      <div class="brand-subtitle">THE GIFT OF SURPRISE</div>
+    </div>
+    <button id="adminOpen" class="small ghost" type="button">Admin</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">A LITTLE MAGIC, A LOT OF SURPRISE</div>
+      <h1>Who will you be gifting?</h1>
+      <p>Choose your name, enter your private PIN, and let the wheel reveal your Monita-Monito.</p>
+      <div class="hero-decor" aria-hidden="true">✦　❄　✦　🎄　✦　❄　✦</div>
+    </section>
+
+    <section id="employeeSection" class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="step">STEP 01</span>
+          <h2>Select your name</h2>
+        </div>
+        <span id="participantCount" class="count-pill">0 participants</span>
+      </div>
+      <div id="employeeGrid" class="employee-grid">
+        <div class="empty-state">Loading participants…</div>
+      </div>
+      <div id="selectedPanel" class="selected-panel hidden">
+        <div class="selected-name-wrap">
+          <span class="step">YOUR SELECTION</span>
+          <strong id="selectedName">—</strong>
+        </div>
+        <label for="employeePin">Enter your 4-digit PIN</label>
+        <div class="pin-row">
+          <input id="employeePin" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••" type="password">
+          <button id="startDraw" class="primary" type="button">Spin the wheel <span>↗</span></button>
+        </div>
+        <p id="employeeMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="resultPanel" class="result-panel hidden" aria-live="polite">
+      <div class="confetti-title">✨ YOUR MONITA-MONITO IS… ✨</div>
+      <div class="wheel-stage">
+        <div class="wheel" id="wheel"><div class="wheel-center">🎁</div></div>
+        <div class="wheel-pointer">▼</div>
+      </div>
+      <div id="resultContent" class="result-content hidden">
+        <div class="result-kicker">YOUR SECRET GIFT RECIPIENT</div>
+        <h2 id="recipientName">—</h2>
+        <div class="wishlist-card">
+          <h3>🎀 Their Wishlist</h3>
+          <ul id="wishlistItems"></ul>
+        </div>
+        <p class="secret-note">Keep it a secret! 🤫 Please don't share your result with other participants.</p>
+        <button id="closeResult" class="secondary" type="button">Close result</button>
+      </div>
+    </section>
+
+    <footer>Made for a season of giving <span>♥</span></footer>
+  </main>
+
+  <dialog id="adminDialog" class="admin-dialog">
+    <div class="admin-header">
+      <div>
+        <span class="step">ORGANIZER ACCESS</span>
+        <h2>Admin Dashboard</h2>
+      </div>
+      <button id="adminClose" class="icon-button" aria-label="Close">✕</button>
+    </div>
+    <div id="adminLogin" class="admin-login">
+      <p>Enter the administrator password to manage participants and the draw.</p>
+      <label for="adminPassword">Admin password</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password">
+      <button id="adminLoginButton" class="primary full" type="button">Sign in</button>
+      <p id="adminLoginMessage" class="message"></p>
+    </div>
+    <div id="adminWorkspace" class="hidden">
+      <div class="admin-toolbar">
+        <div>
+          <strong id="adminStatus">Draw not generated</strong>
+          <p class="muted">Manage your 28 participants and their wishlists.</p>
+        </div>
+        <button id="logoutAdmin" class="small secondary" type="button">Sign out</button>
+      </div>
+      <div class="admin-actions">
+        <button id="addParticipant" class="small secondary" type="button">＋ Add row</button>
+        <label class="file-button small secondary">Import CSV<input id="csvFile" type="file" accept=".csv,text/csv"></label>
+        <button id="downloadTemplate" class="small secondary" type="button">CSV template</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Employee name</th><th>4-digit PIN</th><th>Wishlist (separate items with | )</th><th></th></tr></thead>
+          <tbody id="participantRows"></tbody>
+        </table>
+      </div>
+      <div class="admin-bottom">
+        <p class="muted">Save participant details first. Generate assignments only when the list is final. Generating locks the draw until you reset it.</p>
+        <div class="admin-buttons">
+          <button id="saveParticipants" class="secondary" type="button">Save changes</button>
+          <button id="generateDraw" class="primary" type="button">Generate & lock draw</button>
+          <button id="resetDraw" class="danger" type="button">Reset draw</button>
+        </div>
+        <p id="adminMessage" class="message" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
